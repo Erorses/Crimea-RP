@@ -41,19 +41,42 @@ button{font:inherit;cursor:pointer;color:inherit}
 .btn:hover{filter:brightness(1.12)}
 #clock{display:block;margin-top:16px;color:#7a8aa2;font-size:.9rem;font-variant-numeric:tabular-nums}
 
-/* картки розділів і правил */
+/* вкладки розділів і картки пунктів */
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;padding:28px 0 6px}
 .tile,.item{display:block;width:100%;text-align:left;background:var(--card);border:0;border-radius:10px;box-shadow:var(--shadow);padding:16px 16px 14px;transition:transform .15s}
 .tile:hover,.item:hover{transform:translateY(-2px)}
 .tile b,.item b{display:block;font-size:1rem;margin-bottom:2px}
 .tile span,.item span{display:block;font-size:.86rem;color:var(--muted);line-height:1.45}
 .tile::after,.item::after{content:"→";display:block;margin-top:10px;color:var(--blue);font-weight:700}
+.tile.on{background:var(--navy);color:#fff}
+.tile.on span{color:#c9d6ea}
+.tile.on::after{color:var(--gold)}
 
+/* область розділу */
+#view{min-height:calc(100vh - 210px);padding-bottom:50px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.row select,.row input{max-width:320px}
 h2{font-size:clamp(1.5rem,4.5vw,2rem);margin:34px 0 6px}
 .sub{color:var(--muted);margin:0 0 18px;max-width:62ch}
 .rules{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;counter-reset:r;padding-bottom:50px}
 .rules .item{counter-increment:r}
 .rules .item b::before{content:"0" counter(r);color:var(--gold);font-weight:800;margin-right:10px}
+
+/* статті правил у вікні */
+.art h4{margin:0 0 6px;font-size:1.02rem;line-height:1.3}
+.art+.art{margin-top:16px;padding-top:16px;border-top:1px solid var(--field)}
+
+/* люди (аватарка, нік, посада, Telegram) */
+.ppl1{display:grid;gap:10px;margin:10px 0 12px}
+.ppl1 .person{background:var(--field);box-shadow:none}
+.person{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:10px;box-shadow:var(--shadow);padding:14px 16px}
+.ava{width:56px;height:56px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:1.2rem;overflow:hidden;flex:none}
+.ava img{width:100%;height:100%;object-fit:cover}
+.pt{min-width:0}
+.pt b{display:block;overflow-wrap:anywhere}
+.pt span{display:block;color:var(--muted);font-size:.88rem;line-height:1.35}
+.tg{display:inline-block;margin-top:6px;color:var(--blue);font-weight:700;font-size:.88rem;text-decoration:none}
+.tg:hover{text-decoration:underline}
 
 /* спливаюча картка */
 dialog{border:0;padding:0;border-radius:14px;background:var(--card);color:var(--text);width:min(580px,calc(100vw - 28px));max-height:calc(100vh - 40px);box-shadow:0 20px 60px rgba(8,18,40,.35);animation:pop .18s ease-out}
@@ -69,7 +92,6 @@ dialog::backdrop{background:rgba(10,22,44,.55)}
 .lt{font-weight:700;margin:14px 0 6px}
 #mbody ul{margin:0 0 12px;padding-left:1.15rem;color:var(--muted);display:grid;gap:4px}
 .note{background:var(--field);border-radius:8px;padding:12px 14px;margin:6px 0 12px}
-.stack{display:grid;gap:10px;margin-top:8px}
 .row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px}
 select,input{font:inherit;color:var(--text);background:var(--field);border:0;border-radius:8px;padding:12px;width:100%}
 .who{margin-top:8px;font-weight:700;color:var(--blue)}
